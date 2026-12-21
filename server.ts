@@ -1,5 +1,6 @@
 import 'dotenv/config';
 import express from 'express';
+import cors from 'cors';
 import fs from 'fs';
 import http from 'http';
 import path from 'path';
@@ -57,10 +58,15 @@ export function createKrikbuzzServer(options?: {
   initDb(options?.dbPath);
   seedDefaultMatches();
   bootstrapEnvAdminIfConfigured();
+const app = express();
 
-  const app = express();
-  app.set('trust proxy', 1);
-  app.use(express.json({ limit: '100kb' }));
+app.use(cors({
+  origin: 'https://vijaya-a11y.github.io',
+  credentials: true,
+}));
+
+app.set('trust proxy', 1);
+app.use(express.json({ limit: '100kb' }));
 
   const server = http.createServer(app);
   const wsHub = new MatchWebSocketHub(server);
