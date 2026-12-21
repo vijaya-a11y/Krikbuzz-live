@@ -2,6 +2,19 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type {
   BallRecord,
   ChatMessage,
+  // other types...
+} from '../types/match';
+
+
+// PASTE HERE 👇
+const API_URL = 'https://krikbuzz-live-production-3ce6b11c.up.railway.app';
+
+// Existing code continues below...
+
+import { useCallback, useEffect, useRef, useState } from 'react';
+import type {
+  BallRecord,
+  ChatMessage,
   InningsSummaryRecord,
   LeaderboardEntry,
   MatchInfo,
@@ -9,6 +22,7 @@ import type {
   Scorecard,
   ServerWsEvent,
 } from '../types/match';
+const API_URL = 'https://krikbuzz-live-production-3ce6b11c.up.railway.app';
 
 export type ConnectionState = 'connecting' | 'connected' | 'reconnecting' | 'offline';
 
