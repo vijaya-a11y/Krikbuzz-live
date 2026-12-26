@@ -41,3 +41,4 @@ npm run build    # Production bundle
 3. **What breaks first at 100,000 concurrent fans (and how to scale)**:
    - First bottleneck: single-node Node.js event loop + TCP socket file-descriptor/memory ceiling (`ulimit -n`, ~60k–100k sockets per process) and single-writer SQLite write contention during chat/prediction bursts.
    - Scale-out path: Shard stateless WebSocket edge gateways behind an L4/L7 load balancer, bridge ball/chat/leaderboard fan-out via **Redis Pub/Sub** (or Redis Streams for replay buffer), move persistent storage to PostgreSQL with read replicas, and pre-serialize each ball JSON frame once per gateway node.
+4. See [ARCHITECTURE.md](ARCHITECTURE.md) for the diagram, data model and trade-offs.
